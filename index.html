@@ -394,7 +394,7 @@
     }
 
     .panel-card {
-      background: #f7f9f5;
+      background: rgba(247, 249, 245, 0.96);
       border: 1px solid #dfe5dc;
       border-radius: 12px;
       padding: 18px;
@@ -502,7 +502,7 @@
   <header>
     <div class="container">
       <div class="top-bar">
-        <button type="button" class="mini-logo-btn" title="Al Ghazi Mango Farm" onclick="location.hash='seller-panel'">
+        <button type="button" class="mini-logo-btn" title="Al Ghazi Mango Farm" onclick="document.getElementById('seller-panel').scrollIntoView({behavior:'smooth'})">
           <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
         </button>
 
@@ -684,25 +684,21 @@
         <h3 class="section-title" style="font-size:1.2rem;">Seller Panel (localStorage)</h3>
         <div class="field">
           <label for="sellerVarietySelect">Variety</label>
-          <select id="sellerVarietySelect" onchange="loadVarietyForm()"></select>
+          <select id="sellerVarietySelect" onchange="loadVarietyForm()">
+            <option value="chaunsa">Chaunsa</option>
+            <option value="anwar-ratol">Anwar Ratol</option>
+            <option value="sindhri">Sindhri</option>
+            <option value="langra">Langra</option>
+            <option value="dussehri">Dussehri</option>
+          </select>
         </div>
         <div class="field">
           <label for="sellerPrice">Price (PKR)</label>
-          <input type="number" id="sellerPrice" min="100" step="50" />
+          <input type="number" id="sellerPrice" min="100" step="50" value="2800" />
         </div>
         <div class="field">
           <label for="sellerOffer">Offer Badge</label>
-          <input type="text" id="sellerOffer" />
+          <input type="text" id="sellerOffer" value="Sweet & Aromatic" />
         </div>
         <div class="field">
-          <label for="sellerImage">Variety Image File</label>
-          <input type="text" id="sellerImage" />
-        </div>
-        <div class="field">
-          <label for="sellerHeroImg">Hero Photo File</label>
-          <input type="text" id="sellerHeroImg" />
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn-add" onclick="saveVarietyUpdate()">Save Variety</button>
-          <butt
+          <label for="sellerImage">Varie
