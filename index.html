@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الغازی مینگو فارم | Al Ghazi Mango Farm</title>
 <style>
-:root{--green:#07552f;--deep:#033c22;--gold:#f5b915;--cream:#fffaf0;--ink:#17251b}
+:root{--green:#07552f;--deep:#033c22;--gold:#f5b915;--cream:#fffaf0;--ink:#17251b;--wa:#25D366}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
 .top{background:var(--deep);color:white;padding:10px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
 header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff}
@@ -13,10 +13,11 @@ header{padding:18px 5%;display:flex;align-items:center;justify-content:space-bet
 nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:bold}
 .hero{padding:55px 7%;background:linear-gradient(90deg,rgba(2,50,26,.94),rgba(2,50,26,.52)),url('https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1600&q=85') center/cover;color:white;min-height:310px;display:flex;align-items:center}
 .hero h1{font-size:clamp(32px,6vw,56px);margin:0 0 12px}.hero p{font-size:19px;line-height:1.7}.btn{display:inline-block;border:0;border-radius:24px;background:var(--gold);color:#211900;padding:12px 22px;font-weight:bold;text-decoration:none;cursor:pointer}
+.btn-wa{display:inline-block;border:0;border-radius:24px;background:var(--wa);color:#fff;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer;font-size:14px;margin-top:8px}
 .wrap{padding:30px 5%}.section-title{text-align:center;color:var(--green);font-size:27px;margin:0 0 22px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
 .card{background:white;border:1px solid #eee2c8;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #24351b12}
-.card img{width:100%;height:165px;object-fit:cover;background:#eee}.card-body{padding:15px}.card h3{margin:0 0 8px;color:var(--green)}.price{font-size:20px;font-weight:bold;color:#176b36}.muted{color:#657066;font-size:13px}
+.card img{width:100%;height:165px;object-fit:cover;background:#eee}.card-body{padding:15px}.card h3{margin:0 0 8px;color:var(--green)}.price{font-size:18px;font-weight:bold;color:#176b36}.muted{color:#657066;font-size:13px}
 .card button{margin-top:10px}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:25px}.feature{background:#f2f5df;padding:17px;border-radius:12px;text-align:center;font-weight:bold;color:var(--green)}
 footer{background:var(--deep);color:white;padding:25px 5%;text-align:center}
@@ -29,7 +30,7 @@ input,select{width:100%;padding:11px;border:1px solid #cfc7b7;border-radius:8px;
 </style>
 </head>
 <body>
-<div class="top"><span>🥭 تازہ آم • بہترین معیار • مناسب قیمت</span><span>📞 +92 300 1234567 (نمونہ نمبر)</span></div>
+<div class="top"><span>🥭 تازہ آم • بہترین معیار • مناسب قیمت</span><span dir="ltr">📞 +92 326 6607601</span></div>
 <header>
   <div class="brand">🥭 الغازی مینگو فارم <small>Al Ghazi Mango Farm</small></div>
   <nav><a href="#home">ہوم</a><a href="#products">آموں کی اقسام</a><a href="#contact">رابطہ</a></nav>
@@ -41,28 +42,37 @@ input,select{width:100%;padding:11px;border:1px solid #cfc7b7;border-radius:8px;
 <div class="features"><div class="feature">🌿 تازگی اور معیار</div><div class="feature">🚚 گھر تک ڈیلیوری</div><div class="feature">💰 مناسب قیمتیں</div><div class="feature">📞 آسان رابطہ</div></div>
 <details class="admin">
 <summary>🔧 دکاندار کے لیے: قیمتیں، آفرز اور تصاویر تبدیل کریں</summary>
-<p class="note">یہ ابتدائی مفت ڈیمو ہے۔ تبدیلیاں اسی براؤزر اور اسی ڈیوائس میں محفوظ ہوں گی؛ سب گاہکوں کو تبدیلی دکھانے کے لیے بعد میں مفت آن لائن ڈیٹا سسٹم جوڑنا ہوگا۔</p>
+<p class="note">تبدیلیاں فی الحال اسی براؤزر اور اسی ڈیوائس میں محفوظ ہوں گی؛ سب گاہکوں کو تبدیلی دکھانے کے لیے بعد میں مفت آن لائن ڈیٹا سسٹم جوڑیں گے۔</p>
 <div class="formgrid">
 <select id="pick"></select><input id="newPrice" type="number" min="1" placeholder="نئی قیمت (روپے فی کلو)"><input id="offer" placeholder="آفر، مثلاً 10% رعایت"><input id="photo" placeholder="تصویر کا لنک (اختیاری)">
-</div><p><button class="btn" onclick="saveProduct()">تبدیلی محفوظ کریں</button> <button class="btn" onclick="resetData()">اصل نمونہ بحال کریں</button></p>
+</div><p><button class="btn" onclick="saveProduct()">تبدیلی محفوظ کریں</button> <button class="btn" onclick="resetData()">اصل ڈیٹا بحال کریں</button></p>
 </details>
 </main>
-<footer id="contact"><h2>الغازی مینگو فارم</h2><p>آرڈر اور معلومات کے لیے رابطہ کریں: +92 300 1234567</p><small>یہ نمبر اور قیمتیں صرف نمونے کے لیے ہیں؛ اصل تفصیل بعد میں درج کریں۔</small></footer>
+<footer id="contact">
+<h2>الغازی مینگو فارم</h2>
+<p>آرڈر اور معلومات کے لیے WhatsApp پر رابطہ کریں: <span dir="ltr">+92 326 6607601</span></p>
+<p><a class="btn-wa" href="https://wa.me/923266607601?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85!%20%D9%85%D8%AC%DA%BE%DB%92%20%D8%A7%D9%84%D8%BA%D8%A7%D8%B2%DB%8C%20%D9%85%DB%8C%D9%86%DA%AF%D9%88%20%D9%81%D8%A7%D8%B1%D9%85%20%D8%B3%DB%92%20%D8%A2%D9%85%D9%88%DA%BA%20%DA%A9%DB%8C%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%DA%86%D8%A7%DB%81%DB%8C%DB%92%DB%94" target="_blank" rel="noopener">💬 WhatsApp پر رابطہ کریں</a></p>
+</footer>
 <script>
+const WA_NUMBER="923266607601";
 const defaults=[
-{name:"سندھڑی آم",price:340,offer:"",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
-{name:"چونسہ آم",price:380,offer:"",img:"https://images.unsplash.com/photo-1605027990121-3b4b9a1f7b9a?auto=format&fit=crop&w=700&q=80"},
-{name:"دسہری آم",price:320,offer:"",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
-{name:"لنگڑا آم",price:300,offer:"",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"}
+{name:"سندھڑی آم",price:0,offer:"",desc:"خوشبودار، رسیلا اور انتہائی میٹھا سندھڑی آم",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
+{name:"چونسہ آم",price:0,offer:"",desc:"آموں کا بادشاہ، منفرد خوشبو اور بھرپور مٹھاس",img:"https://images.unsplash.com/photo-1605027990121-3b4b9a1f7b9a?auto=format&fit=crop&w=700&q=80"},
+{name:"دسہری آم",price:0,offer:"",desc:"نرم گودا، پتلی گٹھلی اور شاندار ذائقہ",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
+{name:"لنگڑا آم",price:0,offer:"",desc:"قدرتی مٹھاس اور ہلکی سی کھٹاس کا بہترین امتزاج",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"}
 ];
-let products=JSON.parse(localStorage.getItem("ghaziMangoProducts")||"null")||defaults;
+let products=JSON.parse(localStorage.getItem("ghaziMangoProducts_v2")||"null")||defaults;
 function render(){
- document.getElementById("productList").innerHTML=products.map((p,i)=>`<article class="card"><img src="${safe(p.img)}" alt="${safe(p.name)}"><div class="card-body"><h3>${safe(p.name)}</h3><div class="price">Rs. ${Number(p.price).toLocaleString("en-PK")} / کلو</div>${p.offer?`<p>🎉 ${safe(p.offer)}</p>`:""}<p class="muted">قیمت نمونہ ہے، اصل قیمت فارم سے تصدیق کریں۔</p><a class="btn" href="#contact">آرڈر کے لیے رابطہ</a></div></article>`).join("");
+ document.getElementById("productList").innerHTML=products.map((p,i)=>{
+  const priceText=p.price>0?`Rs. ${Number(p.price).toLocaleString("en-PK")} / کلو`:"قیمت جلد دستیاب ہوگی";
+  const waMsg=encodeURIComponent(`السلام علیکم! مجھے الغازی مینگو فارم سے "${p.name}" آرڈر کرنے ہیں۔ براہ کرم تفصیلات اور قیمت بتا دیں۔`);
+  return `<article class="card"><img src="${safe(p.img)}" alt="${safe(p.name)}"><div class="card-body"><h3>${safe(p.name)}</h3><p class="muted">${safe(p.desc||"")}</p><div class="price">${priceText}</div>${p.offer?`<p>🎉 ${safe(p.offer)}</p>`:""}<a class="btn-wa" href="https://wa.me/${WA_NUMBER}?text=${waMsg}" target="_blank" rel="noopener">💬 WhatsApp آرڈر</a></div></article>`;
+ }).join("");
  document.getElementById("pick").innerHTML=products.map((p,i)=>`<option value="${i}">${safe(p.name)}</option>`).join("");
 }
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function saveProduct(){let i=+document.getElementById("pick").value;if(document.getElementById("newPrice").value)products[i].price=Number(document.getElementById("newPrice").value);products[i].offer=document.getElementById("offer").value.trim();if(document.getElementById("photo").value.trim())products[i].img=document.getElementById("photo").value.trim();localStorage.setItem("ghaziMangoProducts",JSON.stringify(products));render();alert("تبدیلی اس ڈیوائس میں محفوظ ہوگئی۔")}
-function resetData(){if(confirm("کیا نمونہ ڈیٹا بحال کرنا ہے؟")){products=defaults;localStorage.removeItem("ghaziMangoProducts");render();}}
+function saveProduct(){let i=+document.getElementById("pick").value;if(document.getElementById("newPrice").value)products[i].price=Number(document.getElementById("newPrice").value);products[i].offer=document.getElementById("offer").value.trim();if(document.getElementById("photo").value.trim())products[i].img=document.getElementById("photo").value.trim();localStorage.setItem("ghaziMangoProducts_v2",JSON.stringify(products));render();alert("تبدیلی اس ڈیوائس میں محفوظ ہوگئی۔")}
+function resetData(){if(confirm("کیا اصل ڈیٹا بحال کرنا ہے؟")){products=defaults;localStorage.removeItem("ghaziMangoProducts_v2");render();}}
 render();
 </script>
 </body></html>
