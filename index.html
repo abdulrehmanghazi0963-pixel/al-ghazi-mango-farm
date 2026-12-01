@@ -1,503 +1,781 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Al Ghazi Mango Farm | Freshness From Our Farm</title>
-<style>
-:root{
-  --green:#0d5c2b;
-  --deep:#063e1c;
-  --gold:#f2b61d;
-  --cream:#fdf9ee;
-  --ink:#17271c;
-  --muted:#4f5d53;
-  --line:#e5dec9;
-  --wa:#25D366;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Segoe UI,Tahoma,Arial,sans-serif}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Ghazi Mango Farm | Freshness From Our Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f9f5;
+      --ink: #172315;
+      --muted: #4b5548;
+      --green: #1f6b2b;
+      --green-dark: #144b1d;
+      --yellow: #f4b41a;
+      --yellow-dark: #d99b08;
+      --border: #dfe5dc;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(23, 35, 21, 0.08);
+    }
 
-/* Header */
-header{
-  position:sticky;top:0;z-index:50;
-  background:#fff;border-bottom:1px solid var(--line);
-  padding:8px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  box-shadow:0 2px 10px rgba(0,0,0,.04)
-}
-.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
-.brand img{height:76px;width:auto;object-fit:contain;display:block}
-nav{display:flex;align-items:center;gap:22px}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding-bottom:3px;border-bottom:2px solid transparent;white-space:nowrap}
-nav a:hover,nav a.active{color:var(--green);border-bottom-color:var(--green)}
-.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.icon-btn{
-  position:relative;background:none;border:0;cursor:pointer;font-size:19px;color:var(--ink);
-  padding:6px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none
-}
-.icon-btn:hover{background:#f4efe1}
-.cart-badge{
-  position:absolute;top:0;right:0;background:var(--gold);color:#1b1400;
-  font-size:11px;font-weight:800;min-width:17px;height:17px;border-radius:999px;
-  display:inline-flex;align-items:center;justify-content:center;padding:0 4px
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Hero Section */
-.hero{
-  position:relative;
-  background:#fff;
-  padding:36px 5% 44px;
-  border-bottom:1px solid var(--line);
-  display:flex;align-items:center
-}
-.hero-inner{
-  max-width:1240px;
-  width:100%;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:36px;
-  align-items:center
-}
-.hero-img-container{
-  width:100%;
-  display:flex;
-  justify-content:center;
-  align-items:center
-}
-.hero-main-pic{
-  width:100%;
-  max-width:540px;
-  height:auto;
-  border-radius:14px;
-  box-shadow:0 10px 26px rgba(0,0,0,.15);
-  object-fit:cover;
-  display:block
-}
-.hero-content{max-width:600px}
-.hero-brand{
-  margin:0 0 8px;
-  font-size:clamp(28px,4.2vw,44px);
-  line-height:1.08;
-  color:#0c4d24;
-  font-weight:900
-}
-.hero h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,36px);line-height:1.12;color:var(--ink);font-weight:800}
-.hero h2{margin:0 0 10px;font-size:clamp(17px,2vw,21px);color:var(--ink);font-weight:700}
-.hero p{margin:0 0 20px;color:#39473d;font-size:15px;line-height:1.6}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.btn-gold{
-  background:var(--gold);color:#1b1400;border:0;border-radius:7px;
-  padding:11px 22px;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
-  box-shadow:0 3px 10px rgba(242,182,29,.3)
-}
-.btn-gold:hover{filter:brightness(.96)}
-.btn-outline{
-  background:rgba(255,255,255,.95);color:var(--ink);border:1.5px solid #2b4734;border-radius:7px;
-  padding:10px 20px;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px
-}
-.btn-outline:hover{background:#fff}
-.trust-row{display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--ink)}
-.trust-item{display:inline-flex;align-items:center;gap:6px}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* Varieties Section */
-.wrap{max-width:1240px;margin:0 auto;padding:38px 5% 32px}
-.sec-head{text-align:center;margin-bottom:26px}
-.sec-head h2{margin:0 0 6px;font-size:clamp(25px,3.2vw,33px);color:var(--ink);font-weight:800}
-.sec-head p{margin:0;color:var(--muted);font-size:15px}
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
 
-.varieties-grid{
-  display:grid;grid-template-columns:repeat(5,minmax(185px,1fr));gap:16px
-}
-.v-card{
-  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  box-shadow:0 4px 12px rgba(0,0,0,.04);display:flex;flex-direction:column;justify-content:space-between
-}
-.v-img-wrap{background:#fff;padding:12px 12px 4px;height:140px;display:flex;align-items:center;justify-content:center}
-.v-img-wrap img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-.v-body{padding:8px 12px 10px;text-align:center}
-.v-body h3{margin:0 0 3px;font-size:16.5px;color:var(--ink);font-weight:800}
-.v-desc{margin:0 0 8px;font-size:12px;color:var(--muted);min-height:30px}
-.v-price{font-size:15.5px;font-weight:800;color:#b88200;margin-bottom:6px}
-.v-offer{font-size:11.5px;color:#0d5c2b;background:#eaf6ee;padding:3px 7px;border-radius:5px;margin-bottom:6px;font-weight:700}
-.btn-cart{
-  width:100%;background:var(--green);color:#fff;border:0;border-radius:0 0 11px 11px;
-  padding:10px 12px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px
-}
-.btn-cart:hover{background:var(--deep)}
+    .urdu {
+      font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', sans-serif;
+    }
 
-/* Footer Sections */
-.bottom-showcase{
-  max-width:1240px;margin:10px auto 0;
-  display:grid;grid-template-columns:1fr 1.25fr;
-  border-top:1px solid var(--line)
-}
-.why-box{
-  background:linear-gradient(165deg,var(--green),var(--deep));color:#fff;
-  padding:28px 26px 46px
-}
-.why-box h2{margin:0 0 18px;text-align:center;font-size:23px;font-weight:800}
-.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.why-card{
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-  border-radius:10px;padding:15px 12px;text-align:center
-}
-.why-card .w-ico{font-size:22px;margin-bottom:6px;color:var(--gold)}
-.why-card h3{margin:0 0 6px;font-size:14px;color:var(--gold);font-weight:700}
-.why-card p{margin:0;font-size:12px;line-height:1.45;color:#e7f3eb}
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
 
-.reviews-box{
-  background:#fff;padding:28px 26px 46px
-}
-.reviews-box h2{margin:0 0 18px;text-align:center;font-size:23px;color:var(--ink);font-weight:800}
-.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.rev-card{
-  background:var(--cream);border:1px solid #ede4ce;border-radius:10px;padding:13px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:center
-}
-.stars{color:var(--gold);font-size:14px;letter-spacing:1px}
-.rev-card p{margin:0;font-size:12px;line-height:1.45;color:var(--ink)}
-.rev-author{font-size:11.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
+    /* Top Header matching screenshot */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
 
-/* Center Gold CTA Bridge */
-.cta-bridge{
-  max-width:740px;margin:-28px auto 0;padding:0 16px;position:relative;z-index:10
-}
-.cta-box{
-  background:linear-gradient(90deg,#e7ab16,var(--gold));
-  border-radius:8px;padding:14px 20px;text-align:center;
-  box-shadow:0 8px 20px rgba(0,0,0,.16)
-}
-.cta-box h3{margin:0 0 2px;font-size:20px;color:#171100;font-weight:800}
-.cta-box p{margin:0 0 10px;font-size:13.5px;color:#271d00;font-weight:600}
-.btn-dark{
-  background:#123820;color:#fff;border:0;border-radius:6px;
-  padding:7px 18px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block
-}
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      gap: 12px;
+    }
 
-/* Cart & Seller Panel */
-.cart-bar{max-width:1240px;margin:16px auto 0;padding:0 5%}
-.cart-panel{
-  background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  display:none;box-shadow:0 6px 18px rgba(0,0,0,.06)
-}
-.cart-panel.open{display:block}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e6dec8;font-size:14px;gap:10px;flex-wrap:wrap}
-.btn-wa{
-  background:var(--wa);color:#fff;border:0;border-radius:7px;padding:9px 16px;
-  font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px
-}
-.admin{
-  max-width:1240px;margin:20px auto;background:#fff;border:1px solid var(--line);
-  border-radius:12px;padding:14px 18px
-}
-.admin summary{font-weight:700;color:var(--green);cursor:pointer;font-size:15px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
-input,select{width:100%;padding:9px 11px;border:1px solid #cfc7b7;border-radius:7px;font:inherit;background:#fff}
-.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+    .mini-logo-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
 
-/* Footer */
-footer{background:linear-gradient(180deg,var(--green),var(--deep));color:#fff;padding:42px 5% 18px;margin-top:-26px}
-.footer-inner{
-  max-width:1240px;margin:0 auto;
-  display:grid;grid-template-columns:1.35fr 1fr 1fr 1.2fr;gap:24px;padding-bottom:22px;
-  border-bottom:1px solid rgba(255,255,255,.15)
-}
-.f-brand img{height:68px;width:auto;border-radius:10px;background:#fff;padding:4px;margin-bottom:10px;display:block}
-.f-brand p{margin:4px 0;font-size:13px;color:#e3f1e8;line-height:1.5}
-.socials{display:flex;gap:8px;margin-top:10px}
-.socials a{
-  width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b1400;
-  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:12px;font-weight:800
-}
-footer h4{margin:0 0 10px;font-size:15px;color:#fff}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
-footer ul a{color:#dcece2;text-decoration:none}
-footer ul a:hover{color:var(--gold)}
-.contact-item{font-size:13px;color:#e3f1e8;margin-bottom:8px;display:flex;align-items:flex-start;gap:8px}
-.bottom-bar{
-  max-width:1240px;margin:14px auto 0;text-align:center;font-size:12px;color:#cde0d4
-}
-.bottom-bar a{color:#cde0d4;text-decoration:none;margin:0 6px}
+    .mini-logo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
-@media(max-width:960px){
-  .varieties-grid{grid-template-columns:repeat(3,1fr)}
-  .bottom-showcase,.footer-inner{grid-template-columns:1fr}
-  .reviews-grid{grid-template-columns:1fr}
-  footer{margin-top:0;padding-top:28px}
-  .cta-bridge{margin:16px auto}
-}
-@media(max-width:768px){
-  header{padding:8px 3%;gap:8px;flex-wrap:wrap}
-  .brand img{height:68px}
-  nav{order:3;width:100%;justify-content:center;gap:14px;border-top:1px solid #f0ead8;padding-top:6px}
-  nav a{font-size:13.5px}
-  .hero-inner{
-    grid-template-columns:1fr;
-    gap:20px
-  }
-  .hero-img-container{
-    order:-1
-  }
-}
-@media(max-width:640px){
-  .varieties-grid{grid-template-columns:1fr 1fr}
-  .why-cards{grid-template-columns:1fr}
-}
-</style>
+    .center-emblem {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #fffdf4 0%, #fff4cc 100%);
+      border: 2.5px solid var(--green);
+      border-radius: 50% / 38%;
+      padding: 6px 22px;
+      box-shadow: 0 2px 8px rgba(31, 107, 43, 0.14);
+    }
+
+    .center-emblem .emblem-en {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .center-emblem .emblem-ur {
+      font-family: 'Noto Nastaliq Urdu', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8a4b00;
+      line-height: 1.4;
+    }
+
+    .icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      color: #263124;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--yellow);
+      color: #172315;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 8px 0 10px;
+      border-top: 1px solid #eef2ec;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #232d21;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding-bottom: 4px;
+      border-bottom: 2.5px solid transparent;
+    }
+
+    .main-nav a.active,
+    .main-nav a:hover {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    /* Hero Section matching screenshot */
+    .hero {
+      padding: 18px 0 36px;
+      background: #ffffff;
+    }
+
+    .hero-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hero-photo-frame {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      background: var(--surface-soft);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-brand-title {
+      font-size: clamp(1.45rem, 4.2vw, 2rem);
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 3.6vw, 1.65rem);
+      font-weight: 800;
+      color: #161d15;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-order-line {
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      font-weight: 700;
+      color: #1c241b;
+      margin-bottom: 10px;
+    }
+
+    .hero-copy {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #172315;
+      border: 1.5px solid var(--yellow);
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-dark);
+    }
+
+    .btn-outline-dark {
+      background: #ffffff;
+      color: #172315;
+      border: 1.5px solid #2b3429;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--surface-soft);
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trust-top-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1c261b;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #2e8b57;
+      color: #fff;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    /* Search Bar Toggle */
+    .search-strip {
+      display: none;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .search-strip.open {
+      display: block;
+    }
+
+    .search-strip input {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      display: block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+
+    /* Varieties Section */
+    .section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .varieties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .mango-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mango-img-box {
+      position: relative;
+      height: 180px;
+      background: var(--surface-soft);
+    }
+
+    .mango-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .offer-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--yellow);
+      color: #172315;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .mango-body {
+      padding: 14px;
+    }
+
+    .mango-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mango-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .mango-price {
+      font-weight: 800;
+      color: var(--green);
+      font-size: 0.95rem;
+    }
+
+    .mango-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .mango-actions {
+      padding: 0 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add {
+      flex: 1;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-wa-mini {
+      background: #eef8f0;
+      color: var(--green);
+      border: 1px solid #b9dfc1;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* About & Seller Panel */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .panel-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Cart Drawer (Closed by Default) */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: none;
+    }
+
+    .cart-backdrop.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(400px, 92vw);
+      height: 100vh;
+      background: #fff;
+      z-index: 70;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-body {
+      padding: 14px 16px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cart-foot {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .cart-foot input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    footer {
+      background: #142012;
+      color: #eef4ec;
+      padding: 28px 0;
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      .main-nav {
+        gap: 12px;
+      }
+      .main-nav a {
+        font-size: 0.84rem;
+      }
+      .center-emblem {
+        padding: 4px 14px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header id="home">
-  <a class="brand" href="#home">
-    <img src="logo.png" alt="Al Ghazi Mango Farm Logo" onerror="if(this.dataset.tried!=='1'){this.dataset.tried='1';this.src='logo.jpg';}else{this.style.display='none';}">
-  </a>
-  <nav>
-    <a class="active" href="#home">Home</a>
-    <a href="#varieties">Varieties</a>
-    <a href="#about">About</a>
-    <a href="#varieties">Order Now</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="header-actions">
-    <a class="icon-btn" href="#varieties" title="Search Varieties">🔍</a>
-    <a class="icon-btn" href="#adminPanel" title="Seller Panel">👤</a>
-    <button class="icon-btn" onclick="toggleCart()" title="Shopping Cart">
-      🛒 <span class="cart-badge" id="cartCount">0</span>
-    </button>
-  </div>
-</header>
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <button type="button" class="mini-logo-btn" title="Al Ghazi Mango Farm" onclick="document.getElementById('seller-panel').scrollIntoView({behavior:'smooth'})">
+          <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+        </button>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-img-container">
-      <img id="heroMainImg" src="my-hero-photo.jpg" alt="Al Ghazi Mango Farm" class="hero-main-pic" onerror="if(this.dataset.f!=='1'){this.dataset.f='1';this.src='hero.jpg';}else{this.style.display='none';}">
-    </div>
-    <div class="hero-content">
-      <div class="hero-brand">AL GHAZI MANGO FARM</div>
-      <h1>Freshness From Our Farm</h1>
-      <h2>Order Fresh Mangoes Online</h2>
-      <p>Handpicked premium mangoes, grown naturally at our orchard in Pakistan. Delivered fresh to your door within 24 hours.</p>
-      <div class="hero-btns">
-        <a class="btn-gold" href="#varieties">Shop Now →</a>
-        <a class="btn-outline" href="#varieties">Explore Varieties →</a>
+        <a href="#" class="center-emblem">
+          <span class="emblem-en">AL GHAZI MANGO FARM</span>
+          <span class="emblem-ur">الغازی مینگو فارم</span>
+        </a>
+
+        <div class="icon-actions">
+          <button type="button" class="icon-btn" aria-label="Search" onclick="toggleSearch()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <a href="#seller-panel" class="icon-btn" aria-label="Seller Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#2c7be5">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"></path>
+            </svg>
+          </a>
+
+          <button type="button" class="icon-btn" aria-label="Cart" onclick="openCart()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="18" cy="20" r="1.5"></circle>
+              <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"></path>
+            </svg>
+            <span id="cartCount" class="cart-badge">0</span>
+          </button>
+        </div>
       </div>
-      <div class="trust-row">
-        <span class="trust-item">🌿 100% Organic</span>
-        <span class="trust-item">🚚 Fast Delivery</span>
-        <span class="trust-item">✅ Quality Guaranteed</span>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#" class="active">Home</a>
+        <a href="#varieties">Varieties</a>
+        <a href="#about">About</a>
+        <a href="#varieties" onclick="openCart()">Order Now</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div id="searchStrip" class="search-strip">
+      <div class="container">
+        <input type="text" id="searchInput" placeholder="Search mango variety (Chaunsa, Anwar Ratol, Sindhri, Langra, Dussehri)..." oninput="renderVarieties()" />
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<div class="cart-bar">
-  <div class="cart-panel" id="cartPanel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <strong style="font-size:16px;color:var(--green)">🛒 Your Mango Order Cart</strong>
-      <button class="btn-outline" style="padding:4px 10px;font-size:12px" onclick="clearCart()">Clear Cart</button>
-    </div>
-    <div id="cartItems"></div>
-    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <strong id="cartTotal" style="font-size:15px">Total: Rs. 0</strong>
-      <a class="btn-wa" id="cartWaBtn" href="#" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
-    </div>
-  </div>
-</div>
+  <!-- Hero Section matching edited screenshot -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-photo-frame">
+          <img id="heroPhoto" src="my-hero-photo.jpg" alt="Fresh mangoes hanging on orchard tree" />
+        </div>
 
-<main class="wrap" id="varieties">
-  <div class="sec-head">
-    <h2>Our Premium Mango Varieties</h2>
-    <p>Discover the finest mangoes, handpicked at peak ripeness for exceptional flavor and sweetness.</p>
-  </div>
-  <div class="varieties-grid" id="productList">
-    <article class="v-card">
+        <h1 class="hero-brand-title">AL GHAZI MANGO FARM</h1>
+        <div class="hero-subtitle">Freshness From Our Farm</div>
+        <div class="hero-order-line">Order Fresh Mangoes Online</div>
+        <p class="hero-copy">
+          Handpicked premium mangoes, grown naturally at our orchard in Pakistan. Delivered fresh to your door within 24 hours.
+        </p>
+
+        <div class="cta-row">
+          <a href="#varieties" class="btn-yellow">Shop Now &rarr;</a>
+          <a href="#varieties" class="btn-outline-dark">Explore Varieties &rarr;</a>
+        </div>
+
+        <div class="trust-badges">
+          <div class="trust-top-row">
+            <span class="trust-item"><span>🌿</span> 100% Organic</span>
+            <span class="trust-item"><span>🚚</span> Fast Delivery</span>
+          </div>
+          <div class="trust-item">
+            <span class="check-box">✓</span>
+            <strong>Quality Guaranteed</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Mango Varieties -->
+  <section id="varieties" class="section">
+    <div class="container">
+      <h2 class="section-title">Our Mango Varieties <span class="urdu">(آم کی اقسام)</span></h2>
+      <p class="section-sub">Select a variety to add to your cart or order directly via WhatsApp.</p>
+      <div id="varietiesGrid" class="varieties-grid"></div>
+    </div>
+  </section>
+
+  <!-- About & Seller Panel -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 class="section-title" style="font-size:1.25rem;">About Al Ghazi Mango Farm</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;">
+            Located in Multan, Punjab, Pakistan, we harvest naturally ripened Chaunsa, Anwar Ratol, Sindhri, Langra, and Dussehri mangoes directly from our farm.
+          </p>
+          <p class="urdu" style="color:var(--ink); font-size:0.95rem;">
+            ملتان، پنجاب سے خالص اور خوشبودار آم براہِ راست آپ کے گھر تک۔ بغیر کیمیکل پکائے گئے تازہ آم آرڈر کریں۔
+          </p>
+        </div>
+
+        <div id="seller-panel" class="panel-card">
+          <h3 class="section-title" style="font-size:1.25rem;">Seller Panel (localStorage)</h3>
+          <p style="color:var(--muted); font-size:0.84rem;">
+            Update price, offer, or image filename for any variety or hero photo.
+          </p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="sellerVarietySelect">Variety</label>
+              <select id="sellerVarietySelect" onchange="loadVarietyForm()"></select>
+            </div>
+            <div class="field">
+              <label for="sellerPrice">Price (PKR)</label>
+              <input type="number" id="sellerPrice" min="100" step="50" />
+            </div>
+            <div class="field">
+              <label for="sellerOffer">Offer Badge</label>
+              <input type="text" id="sellerOffer" placeholder="e.g. Best Seller" />
+            </div>
+            <div class="field">
+              <label for="sellerImage">Variety Image File</label>
+              <input type="text" id="sellerImage" placeholder="chaunsa.jpg" />
+            </div>
+            <div class="field">
+              <label for="sellerHeroImg">Hero Photo File</label>
+              <input type="text" id="sellerHeroImg" placeholder="my-hero-photo.jpg or hero.jpg" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-add" onclick="saveVarietyUpdate()">Save Variety</button>
+            <button type="button" class="btn-yellow" onclick="saveHeroUpdate()">Save Hero Photo</button>
+            <button type="button" class="btn-outline-dark" onclick="resetDefaults()">Reset</button>
+          </div>
+          <div id="sellerMsg" style="margin-top:8px; font-size:0.84rem; font-weight:700; color:var(--green);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact">
+    <div class="container" style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;">
       <div>
-        <div class="v-img-wrap">
-          <img id="img-0" src="chaunsa.jpg" alt="Chaunsa">
-        </div>
-        <div class="v-body">
-          <h3 id="name-0">Chaunsa</h3>
-          <p class="v-desc" id="desc-0">The King of Mangoes - Sweet & Juicy</p>
-          <div class="v-price" id="price-0">Rs. 350 / kg</div>
-          <div class="v-offer" id="offer-0" style="display:none"></div>
-        </div>
+        <strong>Al Ghazi Mango Farm</strong><br>
+        Multan, Punjab, Pakistan
       </div>
-      <button class="btn-cart" onclick="addToCart(0)">🛒 Add to Cart</button>
-    </article>
-
-    <article class="v-card">
       <div>
-        <div class="v-img-wrap">
-          <img id="img-1" src="anwar%20ratol.jpg" alt="Anwar Ratol">
-        </div>
-        <div class="v-body">
-          <h3 id="name-1">Anwar Ratol</h3>
-          <p class="v-desc" id="desc-1">Fragrant & Succulent</p>
-          <div class="v-price" id="price-1">Rs. 400 / kg</div>
-          <div class="v-offer" id="offer-1" style="display:none"></div>
-        </div>
-      </div>
-      <button class="btn-cart" onclick="addToCart(1)">🛒 Add to Cart</button>
-    </article>
-
-    <article class="v-card">
-      <div>
-        <div class="v-img-wrap">
-          <img id="img-2" src="sindhri.jpg" alt="Sindhri">
-        </div>
-        <div class="v-body">
-          <h3 id="name-2">Sindhri</h3>
-          <p class="v-desc" id="desc-2">Early Season Favorite</p>
-          <div class="v-price" id="price-2">Rs. 320 / kg</div>
-          <div class="v-offer" id="offer-2" style="display:none"></div>
-        </div>
-      </div>
-      <button class="btn-cart" onclick="addToCart(2)">🛒 Add to Cart</button>
-    </article>
-
-    <article class="v-card">
-      <div>
-        <div class="v-img-wrap">
-          <img id="img-3" src="langra.jpg" alt="Langra">
-        </div>
-        <div class="v-body">
-          <h3 id="name-3">Langra</h3>
-          <p class="v-desc" id="desc-3">Classic Tangy Flavor</p>
-          <div class="v-price" id="price-3">Rs. 300 / kg</div>
-          <div class="v-offer" id="offer-3" style="display:none"></div>
-        </div>
-      </div>
-      <button class="btn-cart" onclick="addToCart(3)">🛒 Add to Cart</button>
-    </article>
-
-    <article class="v-card">
-      <div>
-        <div class="v-img-wrap">
-          <img id="img-4" src="dossehri.jpg" alt="Dussehri">
-        </div>
-        <div class="v-body">
-          <h3 id="name-4">Dussehri</h3>
-          <p class="v-desc" id="desc-4">Delicately Sweet</p>
-          <div class="v-price" id="price-4">Rs. 330 / kg</div>
-          <div class="v-offer" id="offer-4" style="display:none"></div>
-        </div>
-      </div>
-      <button class="btn-cart" onclick="addToCart(4)">🛒 Add to Cart</button>
-    </article>
-  </div>
-</main>
-
-<section class="bottom-showcase" id="about">
-  <div class="why-box">
-    <h2>Why Choose Al Ghazi Mango Farm</h2>
-    <div class="why-cards">
-      <div class="why-card">
-        <div class="w-ico">🌿</div>
-        <h3>100% Natural Farming</h3>
-        <p>No pesticides, no artificial ripening. Just pure, natural care from our orchard.</p>
-      </div>
-      <div class="why-card">
-        <div class="w-ico">📦</div>
-        <h3>Farm to Door Delivery</h3>
-        <p>Delivered fresh within 24-48 hours in eco-friendly packaging to keep mangoes fresh.</p>
+        WhatsApp: <a href="https://wa.me/923266607601" target="_blank" rel="noopener">+92 326 6607601</a><br>
+        Email: <a href="mailto:abdulrehmanghazi0963@gmail.com">abdulrehmanghazi0963@gmail.com</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <div class="reviews-box">
-    <h2>What Our Customers Say</h2>
-    <div class="reviews-grid">
-      <article class="rev-card">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p>The Chaunsa mangoes were incredibly sweet and arrived perfectly ripe. Best quality I've ordered online!</p>
-        </div>
-        <div class="rev-author">👤 Ahmed K., Lahore</div>
-      </article>
-      <article class="rev-card">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p>Fast delivery and the mangoes were so fresh. Anwar Ratol is my favorite and Al Ghazi never disappoints.</p>
-        </div>
-        <div class="rev-author">👤 Sana R., Karachi</div>
-      </article>
-      <article class="rev-card">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p>Excellent packaging and customer service. Will definitely order again this season.</p>
-        </div>
-        <div class="rev-author">👤 Usman M., Islamabad</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<div class="cta-bridge">
-  <div class="cta-box">
-    <h3>Ready to Taste the Best Mangoes?</h3>
-    <p>Order now and enjoy fresh mangoes delivered to your doorstep.</p>
-    <a class="btn-dark" href="#varieties">Order Now</a>
-  </div>
-</div>
-
-<footer id="contact">
-  <div class="footer-inner">
-    <div class="f-brand">
-      <img src="logo.png" alt="Al Ghazi Mango Farm" onerror="if(this.dataset.tried!=='1'){this.dataset.tried='1';this.src='logo.jpg';}else{this.style.display='none';}">
-      <p><strong>Al Ghazi Mango Farm</strong> - Freshness From Our Farm</p>
-      <p>Growing and delivering premium mangoes since 2023</p>
-      <div class="socials">
-        <a href="#home" title="Facebook">f</a>
-        <a href="#home" title="Instagram">◎</a>
-        <a href="https://wa.me/923266607601" target="_blank" rel="noopener" title="WhatsApp">W</a>
-      </div>
-    </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#varieties">Varieties</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#varieties">Order Now</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Categories</h4>
-      <ul>
-        <li><a href="#varieties">Chaunsa</a></li>
-        <li><a href="#varieties">Anwar Ratol</a></li>
-        <li><a href="#varieties">Sindhri</a></li>
-        <li><a href="#varieties">Langra</a></li>
-        <li><a href="#varieties">Dussehri</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact Us</h4>
-      <div class="contact-item">📍 Mango Orchard Rd, Multan, Punjab, Pakistan</div>
-      <div class="contact-item">📞 <span dir="ltr">+92 326 6607601</span></div>
-      <div class="contact-item">✉️ abdulrehmanghazi0963@gmail.com</div>
-    </div>
-  </div>
-  <div class="bottom-bar">
-    © 2026 Al Ghazi Mango Farm. All Rights Reserved. | <a href="#about">Privacy Policy</a> | <a href="#about">Terms & Conditions</a>
-  </div>
-</footer>
-
-<div style="padding:0 5%">
-  <details class="admin" id="adminPanel">
-    <summary>🔧 Seller Panel: Update Prices, Offers & Photos</summary>
-    <p class="note">Changes save in this browser on this device (localStorage).</p>
-    <div class="formgrid">
-      <select id="pick">
-        <option value="0">Chaunsa</option>
-        <option value="1">Anwar Ratol</option>
-        <option value="2">Sindhri</option>
-        <option value="3">Langra</option>
-        <option value="4">Dussehri</option>
-      </select>
-      <input id="newPrice" type="number" min="0" placeholder="Price per kg (Rs.)">
-      <input id="offer" placeholder="Offer text (e.g. 10% Off)">
+  <!-- Cart Drawer (Closed by Default) -->
+  <div id="cartBackdrop" class="cart-backdrop" onclick="closeCart()"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-head">
      
