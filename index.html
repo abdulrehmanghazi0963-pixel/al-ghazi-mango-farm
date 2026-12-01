@@ -28,6 +28,15 @@
       padding: 0;
     }
 
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif;
       background-color: #ffffff;
@@ -39,6 +48,7 @@
       background-position: center top;
       color: var(--ink);
       line-height: 1.55;
+      -webkit-overflow-scrolling: touch;
     }
 
     .urdu {
@@ -500,7 +510,7 @@
       margin-top: 14px;
     }
 
-    /* Cart Modal (Closed by Default, no off-screen translateX) */
+    /* Cart Modal (Closed by Default) */
     .cart-modal {
       display: none;
       position: fixed;
@@ -563,7 +573,7 @@
     footer {
       background: #142012;
       color: #eef4ec;
-      padding: 28px 0;
+      padding: 28px 0 44px;
       font-size: 0.88rem;
     }
 
@@ -736,8 +746,4 @@
             <div class="mango-top">
               <span class="mango-name">Langra <span class="urdu" style="font-weight:600; color:var(--muted);">(لنگڑا)</span></span>
               <span id="price-langra" class="mango-price">PKR 2,500</span>
-            </div>
-            <p class="mango-desc">Thin skin with distinct, classic taste.</p>
-          </div>
-          <div class="mango-actions">
-            <button
+         
