@@ -56,12 +56,12 @@ input,select{width:100%;padding:11px;border:1px solid #cfc7b7;border-radius:8px;
 const WA_NUMBER="923266607601";
 const FALLBACK_IMG="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80";
 const defaults=[
-{name:"سندھڑی آم",price:0,offer:"",desc:"خوشبودار، رسیلا اور انتہائی میٹھا سندھڑی آم",img:FALLBACK_IMG},
-{name:"چونسہ آم",price:0,offer:"",desc:"آموں کا بادشاہ، منفرد خوشبو اور بھرپور مٹھاس",img:FALLBACK_IMG},
-{name:"دسہری آم",price:0,offer:"",desc:"نرم گودا، پتلی گٹھلی اور شاندار ذائقہ",img:FALLBACK_IMG},
-{name:"لنگڑا آم",price:0,offer:"",desc:"قدرتی مٹھاس اور ہلکی سی کھٹاس کا بہترین امتزاج",img:FALLBACK_IMG}
+{name:"سندھڑی آم",price:0,offer:"",desc:"خوشبودار، رسیلا اور انتہائی میٹھا سندھڑی آم",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
+{name:"چونسہ آم",price:0,offer:"",desc:"آموں کا بادشاہ، منفرد خوشبو اور بھرپور مٹھاس",img:"https://images.unsplash.com/photo-1601493700850-42599a42f6f0?auto=format&fit=crop&w=700&q=80"},
+{name:"دسہری آم",price:0,offer:"",desc:"نرم گودا، پتلی گٹھلی اور شاندار ذائقہ",img:"https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=700&q=80"},
+{name:"لنگڑا آم",price:0,offer:"",desc:"قدرتی مٹھاس اور ہلکی سی کھٹاس کا بہترین امتزاج",img:"https://images.unsplash.com/photo-1624806992066-5ffcf7ca186b?auto=format&fit=crop&w=700&q=80"}
 ];
-let products=JSON.parse(localStorage.getItem("ghaziMangoProducts_v3")||"null")||defaults;
+let products=JSON.parse(localStorage.getItem("ghaziMangoProducts_v4")||"null")||defaults;
 function render(){
  document.getElementById("productList").innerHTML=products.map((p)=>{
   const priceText=p.price>0?`Rs. ${Number(p.price).toLocaleString("en-PK")} / کلو`:"قیمت جلد دستیاب ہوگی";
@@ -71,8 +71,8 @@ function render(){
  document.getElementById("pick").innerHTML=products.map((p,i)=>`<option value="${i}">${safe(p.name)}</option>`).join("");
 }
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function saveProduct(){let i=+document.getElementById("pick").value;if(document.getElementById("newPrice").value)products[i].price=Number(document.getElementById("newPrice").value);products[i].offer=document.getElementById("offer").value.trim();if(document.getElementById("photo").value.trim())products[i].img=document.getElementById("photo").value.trim();localStorage.setItem("ghaziMangoProducts_v3",JSON.stringify(products));render();alert("تبدیلی اس ڈیوائس میں محفوظ ہوگئی۔");}
-function resetData(){if(confirm("کیا اصل ڈیٹا بحال کرنا ہے؟")){products=defaults;localStorage.removeItem("ghaziMangoProducts_v3");render();}}
+function saveProduct(){let i=+document.getElementById("pick").value;if(document.getElementById("newPrice").value)products[i].price=Number(document.getElementById("newPrice").value);products[i].offer=document.getElementById("offer").value.trim();if(document.getElementById("photo").value.trim())products[i].img=document.getElementById("photo").value.trim();localStorage.setItem("ghaziMangoProducts_v4",JSON.stringify(products));render();alert("تبدیلی اس ڈیوائس میں محفوظ ہوگئی۔");}
+function resetData(){if(confirm("کیا اصل ڈیٹا بحال کرنا ہے؟")){products=defaults;localStorage.removeItem("ghaziMangoProducts_v4");render();}}
 render();
 </script>
 </body></html>
