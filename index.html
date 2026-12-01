@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,38 +32,40 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
+      overflow-y: auto;
+      height: auto;
     }
 
     body {
       position: relative;
+      min-height: 100%;
+      height: auto;
       font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif;
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
-    /* Scrolling Logo Watermark across full document height */
-    #pageWatermark {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      min-height: 100%;
+    /* Logo Watermark behind page without blocking scroll */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
       background-image: url("logo.png");
       background-repeat: repeat;
       background-size: 185px auto;
       background-position: center top;
-      opacity: 0.14;
+      opacity: 0.13;
       pointer-events: none;
       z-index: 0;
     }
 
     header,
     section,
-    footer,
-    .cart-backdrop,
-    .cart-drawer {
+    footer {
       position: relative;
       z-index: 2;
     }
@@ -647,8 +650,6 @@
   </style>
 </head>
 <body>
-  <div id="pageWatermark" aria-hidden="true"></div>
-
   <header>
     <div class="container">
       <div class="top-bar">
@@ -788,4 +789,4 @@
             <img id="img-sindhri" src="sindhri.jpg" alt="Sindhri">
             <span id="offer-sindhri" class="offer-tag">Fresh Harvest</span>
           </div>
-          <div class="man
+          <div class="m
