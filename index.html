@@ -6,257 +6,184 @@
 <title>Al Ghazi Mango Farm | Freshness From Our Farm</title>
 <style>
 :root{
-  --green:#0b5d2b;
-  --deep:#063b1c;
-  --gold:#f4b41a;
-  --cream:#fffdf7;
-  --soft:#f5efe0;
-  --ink:#1b281e;
-  --muted:#5c685f;
-  --line:#e6dec8;
+  --green:#0d5c2b;
+  --deep:#063e1c;
+  --gold:#f2b61d;
+  --cream:#fdf9ee;
+  --ink:#17271c;
+  --muted:#4f5d53;
+  --line:#e5dec9;
   --wa:#25D366;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Segoe UI,Tahoma,Arial,sans-serif}
 
-/* Header */
+/* Header - Exact Single Row Layout */
 header{
   position:sticky;top:0;z-index:50;
   background:#fff;border-bottom:1px solid var(--line);
-  padding:10px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:8px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;
   box-shadow:0 2px 10px rgba(0,0,0,.04)
 }
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{height:58px;width:auto;max-width:140px;object-fit:contain;border-radius:8px;display:block}
-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{color:var(--green)}
-.header-actions{display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.brand img{height:76px;width:auto;object-fit:contain;display:block}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding-bottom:3px;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover,nav a.active{color:var(--green);border-bottom-color:var(--green)}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .icon-btn{
-  position:relative;background:none;border:0;cursor:pointer;font-size:20px;color:var(--ink);
-  padding:6px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none
+  position:relative;background:none;border:0;cursor:pointer;font-size:19px;color:var(--ink);
+  padding:6px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none
 }
-.icon-btn:hover{background:#f4f0e4}
+.icon-btn:hover{background:#f4efe1}
 .cart-badge{
   position:absolute;top:0;right:0;background:var(--gold);color:#1b1400;
-  font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;
+  font-size:11px;font-weight:800;min-width:17px;height:17px;border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;padding:0 4px
 }
 
-/* Hero */
+/* Hero Section - Full Orchard Mango Backdrop with Left Fade */
 .hero{
-  background:radial-gradient(circle at 80% 45%, #fff7df 0%, #f7edd4 48%, #fffdf7 100%);
-  padding:42px 5% 48px;border-bottom:1px solid var(--line)
+  position:relative;
+  background:
+    linear-gradient(90deg, rgba(253,249,238,0.97) 0%, rgba(253,249,238,0.93) 42%, rgba(253,249,238,0.45) 68%, rgba(253,249,238,0.08) 100%),
+    url('https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=1600&q=85') right center/cover no-repeat;
+  padding:46px 5% 52px;
+  border-bottom:1px solid var(--line);
+  min-height:360px;
+  display:flex;align-items:center
 }
-.hero-inner{
-  max-width:1240px;margin:0 auto;
-  display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center
-}
-.hero h1{margin:0 0 8px;font-size:clamp(32px,4.6vw,50px);line-height:1.12;color:var(--ink);font-weight:800}
-.hero h2{margin:0 0 12px;font-size:clamp(20px,2.4vw,26px);color:var(--ink);font-weight:700}
-.hero p{margin:0 0 22px;color:var(--muted);font-size:16px;line-height:1.6;max-width:520px}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.hero-inner{max-width:1240px;width:100%;margin:0 auto}
+.hero-content{max-width:560px}
+.hero h1{margin:0 0 8px;font-size:clamp(30px,4.5vw,48px);line-height:1.1;color:#11361d;font-weight:800}
+.hero h2{margin:0 0 12px;font-size:clamp(19px,2.3vw,25px);color:var(--ink);font-weight:700}
+.hero p{margin:0 0 22px;color:#39473d;font-size:15.5px;line-height:1.55}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .btn-gold{
-  background:var(--gold);color:#1b1400;border:0;border-radius:8px;
-  padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px
+  background:var(--gold);color:#1b1400;border:0;border-radius:7px;
+  padding:11px 22px;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 3px 10px rgba(242,182,29,.3)
 }
-.btn-gold:hover{filter:brightness(.97)}
+.btn-gold:hover{filter:brightness(.96)}
 .btn-outline{
-  background:#fff;color:var(--green);border:1.5px solid var(--green);border-radius:8px;
-  padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px
+  background:rgba(255,255,255,.9);color:var(--ink);border:1.5px solid #2b4734;border-radius:7px;
+  padding:10px 20px;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px
 }
-.btn-outline:hover{background:#f2f8f4}
-.trust-row{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--ink)}
+.btn-outline:hover{background:#fff}
+.trust-row{display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--ink)}
 .trust-item{display:inline-flex;align-items:center;gap:6px}
-.hero-media{display:flex;justify-content:center}
-.hero-media img{
-  width:100%;max-width:540px;height:340px;object-fit:cover;border-radius:18px;
-  box-shadow:0 14px 30px rgba(11,93,43,.14);border:3px solid #fff
-}
 
 /* Varieties Section */
-.wrap{max-width:1240px;margin:0 auto;padding:44px 5%}
-.sec-head{text-align:center;margin-bottom:28px}
-.sec-head h2{margin:0 0 8px;font-size:clamp(26px,3.2vw,34px);color:var(--ink);font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:38px 5% 32px}
+.sec-head{text-align:center;margin-bottom:26px}
+.sec-head h2{margin:0 0 6px;font-size:clamp(25px,3.2vw,33px);color:var(--ink);font-weight:800}
 .sec-head p{margin:0;color:var(--muted);font-size:15px}
 
 .varieties-grid{
-  display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:16px
+  display:grid;grid-template-columns:repeat(5,minmax(185px,1fr));gap:16px
 }
 .v-card{
-  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
-  box-shadow:0 4px 14px rgba(0,0,0,.04);display:flex;flex-direction:column;justify-content:space-between;
-  transition:transform .18s ease,box-shadow .18s ease
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,.04);display:flex;flex-direction:column;justify-content:space-between
 }
-.v-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.07)}
-.v-img-wrap{background:#fbf8f0;padding:12px;height:140px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #f0ead8}
-.v-img-wrap img{width:100%;height:100%;object-fit:cover;border-radius:10px}
-.v-body{padding:14px;text-align:center}
-.v-body h3{margin:0 0 4px;font-size:17px;color:var(--ink);font-weight:800}
-.v-desc{margin:0 0 10px;font-size:12.5px;color:var(--muted);min-height:34px}
-.v-price{font-size:16px;font-weight:800;color:var(--green);margin-bottom:10px}
-.v-offer{font-size:12px;color:#9a6700;background:#fff6dc;padding:4px 8px;border-radius:6px;margin-bottom:10px;font-weight:600}
+.v-img-wrap{background:#fff;padding:12px 12px 4px;height:130px;display:flex;align-items:center;justify-content:center}
+.v-img-wrap img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.v-body{padding:8px 12px 10px;text-align:center}
+.v-body h3{margin:0 0 3px;font-size:16.5px;color:var(--ink);font-weight:800}
+.v-desc{margin:0 0 8px;font-size:12px;color:var(--muted);min-height:30px}
+.v-price{font-size:15.5px;font-weight:800;color:#b88200;margin-bottom:6px}
+.v-offer{font-size:11.5px;color:#0d5c2b;background:#eaf6ee;padding:3px 7px;border-radius:5px;margin-bottom:6px;font-weight:700}
 .btn-cart{
-  width:100%;background:var(--green);color:#fff;border:0;border-radius:8px;
+  width:100%;background:var(--green);color:#fff;border:0;border-radius:0 0 11px 11px;
   padding:10px 12px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px
 }
 .btn-cart:hover{background:var(--deep)}
 
-/* Split Section: Why Choose + Testimonials */
-.split-band{
-  max-width:1240px;margin:10px auto 34px;padding:0 5%;
-  display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch
+/* Joined Split Section + Overlapping CTA Banner (Exact Match) */
+.bottom-showcase{
+  max-width:1240px;margin:10px auto 0;
+  display:grid;grid-template-columns:1fr 1.25fr;
+  border-top:1px solid var(--line)
 }
 .why-box{
-  background:linear-gradient(160deg,var(--green),var(--deep));color:#fff;
-  border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:16px
+  background:linear-gradient(165deg,var(--green),var(--deep));color:#fff;
+  padding:28px 26px 46px
 }
-.why-box h2{margin:0;text-align:center;font-size:24px;font-weight:800}
-.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.why-box h2{margin:0 0 18px;text-align:center;font-size:23px;font-weight:800}
+.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .why-card{
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
-  border-radius:12px;padding:14px;text-align:center
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;padding:15px 12px;text-align:center
 }
 .why-card .w-ico{font-size:22px;margin-bottom:6px;color:var(--gold)}
-.why-card h3{margin:0 0 6px;font-size:14.5px;color:var(--gold)}
-.why-card p{margin:0;font-size:12px;line-height:1.45;color:#e8f3ec}
+.why-card h3{margin:0 0 6px;font-size:14px;color:var(--gold);font-weight:700}
+.why-card p{margin:0;font-size:12px;line-height:1.45;color:#e7f3eb}
 
 .reviews-box{
-  background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;
-  display:flex;flex-direction:column;justify-content:center;gap:14px
+  background:#fff;padding:28px 26px 46px
 }
-.reviews-box h2{margin:0;text-align:center;font-size:24px;color:var(--ink);font-weight:800}
+.reviews-box h2{margin:0 0 18px;text-align:center;font-size:23px;color:var(--ink);font-weight:800}
 .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .rev-card{
-  background:var(--cream);border:1px solid #ede4ce;border-radius:12px;padding:14px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:10px
+  background:var(--cream);border:1px solid #ede4ce;border-radius:10px;padding:13px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:center
 }
 .stars{color:var(--gold);font-size:14px;letter-spacing:1px}
-.rev-card p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink)}
-.rev-author{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.rev-card p{margin:0;font-size:12px;line-height:1.45;color:var(--ink)}
+.rev-author{font-size:11.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
 
-/* CTA Banner */
-.cta-strip{
-  max-width:1100px;margin:0 auto 36px;padding:0 5%
+/* Center Gold CTA Banner bridging Reviews & Footer */
+.cta-bridge{
+  max-width:740px;margin:-28px auto 0;padding:0 16px;position:relative;z-index:10
 }
 .cta-box{
-  background:linear-gradient(90deg,#e6a815,var(--gold));
-  border-radius:14px;padding:18px 24px;text-align:center;
-  box-shadow:0 8px 22px rgba(244,180,26,.22)
+  background:linear-gradient(90deg,#e7ab16,var(--gold));
+  border-radius:8px;padding:14px 20px;text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.16)
 }
-.cta-box h3{margin:0 0 4px;font-size:22px;color:#181200;font-weight:800}
-.cta-box p{margin:0 0 12px;font-size:14px;color:#2c2100;font-weight:600}
+.cta-box h3{margin:0 0 2px;font-size:20px;color:#171100;font-weight:800}
+.cta-box p{margin:0 0 10px;font-size:13.5px;color:#271d00;font-weight:600}
 .btn-dark{
-  background:#143822;color:#fff;border:0;border-radius:8px;
-  padding:9px 20px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-block
+  background:#123820;color:#fff;border:0;border-radius:6px;
+  padding:7px 18px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block
 }
 
-/* Cart & Admin Bar */
-.cart-bar{
-  max-width:1240px;margin:0 auto 24px;padding:0 5%
-}
+/* Cart & Seller Panel */
+.cart-bar{max-width:1240px;margin:16px auto 0;padding:0 5%}
 .cart-panel{
-  background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-  display:none;box-shadow:0 6px 18px rgba(0,0,0,.05)
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  display:none;box-shadow:0 6px 18px rgba(0,0,0,.06)
 }
 .cart-panel.open{display:block}
 .cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e6dec8;font-size:14px;gap:10px;flex-wrap:wrap}
 .btn-wa{
-  background:var(--wa);color:#fff;border:0;border-radius:8px;padding:10px 18px;
-  font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14px
+  background:var(--wa);color:#fff;border:0;border-radius:7px;padding:9px 16px;
+  font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px
 }
 
 .admin{
-  max-width:1240px;margin:0 auto 36px;background:#fff;border:1px solid var(--line);
-  border-radius:14px;padding:18px 20px
+  max-width:1240px;margin:20px auto;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px 18px
 }
-.admin summary{font-weight:700;color:var(--green);cursor:pointer;font-size:16px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
-input,select{width:100%;padding:10px 12px;border:1px solid #cfc7b7;border-radius:8px;font:inherit;background:#fff}
-.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.admin summary{font-weight:700;color:var(--green);cursor:pointer;font-size:15px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+input,select{width:100%;padding:9px 11px;border:1px solid #cfc7b7;border-radius:7px;font:inherit;background:#fff}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 
 /* Footer */
-footer{background:linear-gradient(180deg,var(--green),var(--deep));color:#fff;padding:34px 5% 18px}
+footer{background:linear-gradient(180deg,var(--green),var(--deep));color:#fff;padding:42px 5% 18px;margin-top:-26px}
 .footer-inner{
   max-width:1240px;margin:0 auto;
-  display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:24px;padding-bottom:24px;
+  display:grid;grid-template-columns:1.35fr 1fr 1fr 1.2fr;gap:24px;padding-bottom:22px;
   border-bottom:1px solid rgba(255,255,255,.15)
 }
-.f-brand img{height:64px;width:auto;border-radius:10px;background:#fff;padding:4px;margin-bottom:10px;display:block}
-.f-brand p{margin:4px 0;font-size:13.5px;color:#e3f1e8;line-height:1.5}
+.f-brand img{height:68px;width:auto;border-radius:10px;background:#fff;padding:4px;margin-bottom:10px;display:block}
+.f-brand p{margin:4px 0;font-size:13px;color:#e3f1e8;line-height:1.5}
 .socials{display:flex;gap:8px;margin-top:10px}
 .socials a{
-  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
-  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:12px;font-weight:700
+  width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b1400;
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:12px;font-weight:800
 }
-footer h4{margin:0 0 12px;font-size:15px;color:#fff}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px}
-footer ul a{color:#dcece2;text-decoration:none}
-footer ul a:hover{color:var(--gold)}
-.contact-item{font-size:13.5px;color:#e3f1e8;margin-bottom:8px;display:flex;align-items:flex-start;gap:8px}
-.bottom-bar{
-  max-width:1240px;margin:14px auto 0;text-align:center;font-size:12.5px;color:#cde0d4
-}
-.bottom-bar a{color:#cde0d4;text-decoration:none;margin:0 6px}
-
-@media(max-width:1024px){
-  .varieties-grid{grid-template-columns:repeat(3,1fr)}
-  .hero-inner,.split-band,.footer-inner{grid-template-columns:1fr}
-  .reviews-grid{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .varieties-grid{grid-template-columns:1fr 1fr}
-  .why-cards{grid-template-columns:1fr}
-  nav{gap:14px;font-size:14px}
-  .hero-media img{height:240px}
-}
-</style>
-</head>
-<body>
-
-<header id="home">
-  <a class="brand" href="#home">
-    <img src="logo.png" alt="Al Ghazi Mango Farm Logo" onerror="if(this.dataset.tried!=='1'){this.dataset.tried='1';this.src='logo.jpg';}else{this.style.display='none';}">
-  </a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#varieties">Varieties</a>
-    <a href="#about">About</a>
-    <a href="#varieties">Order Now</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="header-actions">
-    <a class="icon-btn" href="#varieties" title="Search Varieties">🔍</a>
-    <a class="icon-btn" href="#adminPanel" title="Seller Panel">👤</a>
-    <button class="icon-btn" onclick="toggleCart()" title="Shopping Cart">
-      🛒 <span class="cart-badge" id="cartCount">0</span>
-    </button>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <h1>Freshness From Our Farm</h1>
-      <h2>Order Fresh Mangoes Online</h2>
-      <p>Handpicked premium mangoes, grown naturally at our orchard in Pakistan. Delivered fresh to your door within 24 hours.</p>
-      <div class="hero-btns">
-        <a class="btn-gold" href="#varieties">Shop Now →</a>
-        <a class="btn-outline" href="#varieties">Explore Varieties →</a>
-      </div>
-      <div class="trust-row">
-        <span class="trust-item">🌿 100% Organic</span>
-        <span class="trust-item">🚚 Fast Delivery</span>
-        <span class="trust-item">✅ Quality Guaranteed</span>
-      </div>
-    </div>
-    <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1200&q=85" alt="Fresh Mangoes from Al Ghazi Mango Farm">
-    </div>
-  </div>
-</section>
-
-<div class="cart-bar">
-  <div class="cart-panel" id="cartPanel">
-    <div style="display:flex;justify-content:space-between;align-items:center
+footer h4{margin:0 0 10px;font-size:15px;color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6
