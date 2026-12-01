@@ -131,7 +131,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       padding: 8px 0 10px;
       border-top: 1px solid #eef2ec;
       flex-wrap: wrap;
@@ -140,7 +140,7 @@
     .main-nav a {
       text-decoration: none;
       color: #232d21;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       padding-bottom: 3px;
       border-bottom: 2px solid transparent;
@@ -424,18 +424,25 @@
 
     .field label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       width: 100%;
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid #dfe5dc;
       background: #fff;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
     }
 
     .btn-row {
@@ -443,6 +450,45 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-top: 14px;
+    }
+
+    .review-item {
+      background: #ffffff;
+      border: 1px solid #dfe5dc;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .review-author {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .review-stars {
+      color: #d99b08;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .review-variety {
+      font-size: 0.78rem;
+      color: #1f6b2b;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: #354033;
     }
 
     .cart-modal {
@@ -540,7 +586,7 @@
       <nav class="main-nav">
         <a href="#" class="active">Home</a>
         <a href="#varieties">Varieties</a>
-        <a href="#dussehri-card">Dussehri</a>
+        <a href="#reviews">Reviews</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -568,7 +614,7 @@
 
       <div class="cta-row">
         <a href="#varieties" class="btn-yellow">Shop Now &rarr;</a>
-        <a href="#dussehri-card" class="btn-outline-dark">See All 5 Varieties &darr;</a>
+        <a href="#reviews" class="btn-outline-dark">Customer Reviews &darr;</a>
       </div>
 
       <div class="trust-badges">
@@ -685,26 +731,15 @@
     </div>
   </section>
 
-  <section id="about" class="section">
+  <!-- Customer Reviews Section (لوگوں کی رائے) -->
+  <section id="reviews" class="section">
     <div class="container">
       <div class="panel-card">
-        <h3 class="section-title" style="font-size:1.2rem;">About Al Ghazi Mango Farm</h3>
-        <p style="color:#4b5548; font-size:0.9rem; margin-bottom:8px;">
-          Located in Multan, Punjab, Pakistan, we harvest naturally ripened Chaunsa, Anwar Ratol, Sindhri, Langra, and Dussehri mangoes directly from our farm.
+        <h3 class="section-title" style="font-size:1.25rem;">Customer Reviews <span class="urdu">(لوگوں کی رائے)</span></h3>
+        <p class="section-sub" style="margin-bottom:10px;">
+          Share your experience about our mangoes and delivery.
         </p>
-        <p class="urdu" style="font-size:0.95rem;">
-          ملتان، پنجاب سے خالص اور خوشبودار آم براہِ راست آپ کے گھر تک۔ بغیر کیمیکل پکائے گئے تازہ آم آرڈر کریں۔
-        </p>
-        <div class="contact-info-box">
-          <p><strong>Contact / WhatsApp:</strong> <a href="https://wa.me/923266607601" target="_blank" rel="noopener">+92 326 6607601</a> (<a href="tel:+923266607601">Call</a>)</p>
-          <p><strong>Email:</strong> <a href="mailto:abdulrehmanghazi0963@gmail.com">abdulrehmanghazi0963@gmail.com</a></p>
-        </div>
-      </div>
 
-      <div id="seller-panel" class="panel-card">
-        <h3 class="section-title" style="font-size:1.2rem;">Seller Panel (localStorage)</h3>
         <div class="field">
-          <label for="sellerVarietySelect">Variety</label>
-          <select id="sellerVarietySelect" onchange="loadVarietyForm()">
-            <option value="chaunsa">Chaunsa</option>
-         
+          <label for="revName">Your Name (آپ کا نام)</label>
+          <input type="text" id="revName"
