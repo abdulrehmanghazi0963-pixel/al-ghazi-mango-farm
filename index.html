@@ -4,11 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Al Ghazi Mango Farm | Freshness From Our Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -22,12 +29,13 @@
       background-position: center top;
       color: #172315;
       line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
     .urdu {
-      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Arial, sans-serif;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
       display: inline-block;
+      line-height: 1.9;
     }
 
     .container {
@@ -87,9 +95,11 @@
     }
 
     .center-emblem .emblem-ur {
-      font-size: 0.72rem;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #8a4b00;
+      line-height: 1.7;
     }
 
     .icon-actions {
@@ -100,11 +110,14 @@
 
     .icon-btn {
       position: relative;
-      background: transparent;
-      border: none;
+      background: #f7f9f5;
+      border: 1px solid #dfe5dc;
+      border-radius: 8px;
       cursor: pointer;
-      padding: 6px;
+      padding: 7px 9px;
       color: #263124;
+      font-size: 0.95rem;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -112,8 +125,8 @@
 
     .cart-badge {
       position: absolute;
-      top: 0;
-      right: 0;
+      top: -5px;
+      right: -5px;
       background: #f4b41a;
       color: #172315;
       font-size: 0.7rem;
@@ -166,7 +179,8 @@
       width: 100%;
       padding: 9px 12px;
       border-radius: 8px;
-      border: 1px solid #dfe5dc;
+      border: 1px solid #cfd8cb;
+      background: #ffffff;
     }
 
     .hero {
@@ -495,8 +509,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 90;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 999;
       padding: 16px;
       overflow-y: auto;
     }
@@ -565,7 +579,7 @@
   <header>
     <div class="container">
       <div class="top-bar">
-        <button type="button" class="mini-logo-btn" title="Al Ghazi Mango Farm" onclick="location.hash='seller-panel'">
+        <button type="button" id="logoBtn" class="mini-logo-btn" title="Al Ghazi Mango Farm">
           <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
         </button>
 
@@ -575,9 +589,9 @@
         </a>
 
         <div class="icon-actions">
-          <button type="button" class="icon-btn" aria-label="Search" onclick="toggleSearch()">🔍</button>
-          <a href="#seller-panel" class="icon-btn" aria-label="Seller Account">👤</a>
-          <button type="button" class="icon-btn" aria-label="Cart" onclick="openCart()">
+          <button type="button" id="searchBtn" class="icon-btn" aria-label="Search">🔍</button>
+          <a href="#contact-section" id="accountBtn" class="icon-btn" aria-label="Contact &amp; Seller">👤</a>
+          <button type="button" id="cartBtn" class="icon-btn" aria-label="Cart">
             🛒 <span id="cartCount" class="cart-badge">0</span>
           </button>
         </div>
@@ -595,7 +609,7 @@
 
     <div id="searchStrip" class="search-strip">
       <div class="container">
-        <input type="text" id="searchInput" placeholder="Search mango variety..." oninput="filterVarieties()" />
+        <input type="text" id="searchInput" placeholder="Search mango variety..." />
       </div>
     </div>
   </header>
@@ -731,15 +745,4 @@
         </article>
       </div>
     </div>
-  </section>
-
-  <!-- Customer Reviews Section -->
-  <section id="reviews" class="section">
-    <div class="container">
-      <div class="panel-card">
-        <h3 class="section-title">Customer Reviews <span class="urdu">(لوگوں کی رائے)</span></h3>
-        <p class="section-sub">Share your experience about our mangoes and delivery.</p>
-
-        <div class="field">
-          <label for="revName">Your Name <span class="urdu">(آپ کا نام)</span></label>
-          <input type="text" id="revName" placehold
+  </sec
