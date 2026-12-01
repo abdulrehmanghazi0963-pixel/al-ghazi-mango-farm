@@ -57,22 +57,13 @@ input,select{width:100%;padding:11px;border:1px solid #cfc7b7;border-radius:8px;
 const WA_NUMBER="923266607601";
 const defaults=[
 {name:"سندھڑی آم",price:0,offer:"",desc:"خوشبودار، رسیلا اور انتہائی میٹھا سندھڑی آم",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
-{name:"چونسہ آم",price:0,offer:"",desc:"آموں کا بادشاہ، منفرد خوشبو اور بھرپور مٹھاس",img:"https://images.unsplash.com/photo-1605027990121-3b4b9a1f7b9a?auto=format&fit=crop&w=700&q=80"},
+{name:"چونسہ آم",price:0,offer:"",desc:"آموں کا بادشاہ، منفرد خوشبو اور بھرپور مٹھاس",img:"https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=700&q=80"},
 {name:"دسہری آم",price:0,offer:"",desc:"نرم گودا، پتلی گٹھلی اور شاندار ذائقہ",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
 {name:"لنگڑا آم",price:0,offer:"",desc:"قدرتی مٹھاس اور ہلکی سی کھٹاس کا بہترین امتزاج",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"}
 ];
 let products=JSON.parse(localStorage.getItem("ghaziMangoProducts_v2")||"null")||defaults;
 function render(){
  document.getElementById("productList").innerHTML=products.map((p,i)=>{
-  const priceText=p.price>0?`Rs. ${Number(p.price).toLocaleString("en-PK")} / کلو`:"قیمت جلد دستیاب ہوگی";
-  const waMsg=encodeURIComponent(`السلام علیکم! مجھے الغازی مینگو فارم سے "${p.name}" آرڈر کرنے ہیں۔ براہ کرم تفصیلات اور قیمت بتا دیں۔`);
-  return `<article class="card"><img src="${safe(p.img)}" alt="${safe(p.name)}"><div class="card-body"><h3>${safe(p.name)}</h3><p class="muted">${safe(p.desc||"")}</p><div class="price">${priceText}</div>${p.offer?`<p>🎉 ${safe(p.offer)}</p>`:""}<a class="btn-wa" href="https://wa.me/${WA_NUMBER}?text=${waMsg}" target="_blank" rel="noopener">💬 WhatsApp آرڈر</a></div></article>`;
- }).join("");
- document.getElementById("pick").innerHTML=products.map((p,i)=>`<option value="${i}">${safe(p.name)}</option>`).join("");
-}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function saveProduct(){let i=+document.getElementById("pick").value;if(document.getElementById("newPrice").value)products[i].price=Number(document.getElementById("newPrice").value);products[i].offer=document.getElementById("offer").value.trim();if(document.getElementById("photo").value.trim())products[i].img=document.getElementById("photo").value.trim();localStorage.setItem("ghaziMangoProducts_v2",JSON.stringify(products));render();alert("تبدیلی اس ڈیوائس میں محفوظ ہوگئی۔")}
-function resetData(){if(confirm("کیا اصل ڈیٹا بحال کرنا ہے؟")){products=defaults;localStorage.removeItem("ghaziMangoProducts_v2");render();}}
-render();
-</script>
-</body></html>
+  const priceText=p.price>0?`Rs. ${Number(p.price).toLocaleString("en-PK")} / کلو`:"قیمت جلد دستیاب ہوگی"; const waMsg=encodeURIComponent(`السلام علیکم! مجھے الغازی مینگو فارم سے "${p.name}" آرڈر کرنے ہیں۔ براہ کرم تفصیلات اور قیمت بتا دیں۔`);
+  return `<article class="card"><img src="${safe(p.img)}" alt="${safe(p.name)}" onerror="this.src='
+  
