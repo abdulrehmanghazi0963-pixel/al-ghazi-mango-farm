@@ -18,7 +18,6 @@ nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
 .card{background:white;border:1px solid #eee2c8;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #24351b12}
 .card img{width:100%;height:165px;object-fit:cover;background:#eee}.card-body{padding:15px}.card h3{margin:0 0 8px;color:var(--green)}.price{font-size:18px;font-weight:bold;color:#176b36}.muted{color:#657066;font-size:13px}
-.card button{margin-top:10px}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:25px}.feature{background:#f2f5df;padding:17px;border-radius:12px;text-align:center;font-weight:bold;color:var(--green)}
 footer{background:var(--deep);color:white;padding:25px 5%;text-align:center}
 .admin{background:#fff;border:1px solid #e8dfca;border-radius:14px;padding:18px;margin-top:24px}
@@ -55,15 +54,25 @@ input,select{width:100%;padding:11px;border:1px solid #cfc7b7;border-radius:8px;
 </footer>
 <script>
 const WA_NUMBER="923266607601";
+const FALLBACK_IMG="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80";
 const defaults=[
-{name:"سندھڑی آم",price:0,offer:"",desc:"خوشبودار، رسیلا اور انتہائی میٹھا سندھڑی آم",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
-{name:"چونسہ آم",price:0,offer:"",desc:"آموں کا بادشاہ، منفرد خوشبو اور بھرپور مٹھاس",img:"https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=700&q=80"},
-{name:"دسہری آم",price:0,offer:"",desc:"نرم گودا، پتلی گٹھلی اور شاندار ذائقہ",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"},
-{name:"لنگڑا آم",price:0,offer:"",desc:"قدرتی مٹھاس اور ہلکی سی کھٹاس کا بہترین امتزاج",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80"}
+{name:"سندھڑی آم",price:0,offer:"",desc:"خوشبودار، رسیلا اور انتہائی میٹھا سندھڑی آم",img:FALLBACK_IMG},
+{name:"چونسہ آم",price:0,offer:"",desc:"آموں کا بادشاہ، منفرد خوشبو اور بھرپور مٹھاس",img:FALLBACK_IMG},
+{name:"دسہری آم",price:0,offer:"",desc:"نرم گودا، پتلی گٹھلی اور شاندار ذائقہ",img:FALLBACK_IMG},
+{name:"لنگڑا آم",price:0,offer:"",desc:"قدرتی مٹھاس اور ہلکی سی کھٹاس کا بہترین امتزاج",img:FALLBACK_IMG}
 ];
-let products=JSON.parse(localStorage.getItem("ghaziMangoProducts_v2")||"null")||defaults;
+let products=JSON.parse(localStorage.getItem("ghaziMangoProducts_v3")||"null")||defaults;
 function render(){
- document.getElementById("productList").innerHTML=products.map((p,i)=>{
-  const priceText=p.price>0?`Rs. ${Number(p.price).toLocaleString("en-PK")} / کلو`:"قیمت جلد دستیاب ہوگی"; const waMsg=encodeURIComponent(`السلام علیکم! مجھے الغازی مینگو فارم سے "${p.name}" آرڈر کرنے ہیں۔ براہ کرم تفصیلات اور قیمت بتا دیں۔`);
-  return `<article class="card"><img src="${safe(p.img)}" alt="${safe(p.name)}" onerror="this.src='
-  
+ document.getElementById("productList").innerHTML=products.map((p)=>{
+  const priceText=p.price>0?`Rs. ${Number(p.price).toLocaleString("en-PK")} / کلو`:"قیمت جلد دستیاب ہوگی";
+  const waMsg=encodeURIComponent(`السلام علیکم! مجھے الغازی مینگو فارم سے "${p.name}" آرڈر کرنے ہیں۔ براہ کرم تفصیلات اور قیمت بتا دیں۔`);
+  return `<article class="card"><img src="${safe(p.img)}" alt="${safe(p.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"><div class="card-body"><h3>${safe(p.name)}</h3><p class="muted">${safe(p.desc||"")}</p><div class="price">${priceText}</div>${p.offer?`<p>🎉 ${safe(p.offer)}</p>`:""}<a class="btn-wa" href="https://wa.me/${WA_NUMBER}?text=${waMsg}" target="_blank" rel="noopener">💬 WhatsApp آرڈر</a></div></article>`;
+ }).join("");
+ document.getElementById("pick").innerHTML=products.map((p,i)=>`<option value="${i}">${safe(p.name)}</option>`).join("");
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function saveProduct(){let i=+document.getElementById("pick").value;if(document.getElementById("newPrice").value)products[i].price=Number(document.getElementById("newPrice").value);products[i].offer=document.getElementById("offer").value.trim();if(document.getElementById("photo").value.trim())products[i].img=document.getElementById("photo").value.trim();localStorage.setItem("ghaziMangoProducts_v3",JSON.stringify(products));render();alert("تبدیلی اس ڈیوائس میں محفوظ ہوگئی۔");}
+function resetData(){if(confirm("کیا اصل ڈیٹا بحال کرنا ہے؟")){products=defaults;localStorage.removeItem("ghaziMangoProducts_v3");render();}}
+render();
+</script>
+</body></html>
