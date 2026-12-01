@@ -42,13 +42,13 @@
       overflow-x: hidden;
     }
 
-    /* Scrolling Logo Watermark Layer behind page content */
-    .page-watermark {
+    /* Scrolling Logo Watermark across full document height */
+    #pageWatermark {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       background-image: url("logo.png");
       background-repeat: repeat;
       background-size: 185px auto;
@@ -59,7 +59,6 @@
     }
 
     header,
-    main,
     section,
     footer,
     .cart-backdrop,
@@ -379,7 +378,7 @@
 
     /* Varieties Section */
     .section {
-      padding: 40px 0;
+      padding: 36px 0;
       border-top: 1px solid var(--border);
       background: transparent;
     }
@@ -394,30 +393,33 @@
     .section-sub {
       color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .varieties-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    .varieties-list {
+      display: flex;
+      flex-direction: column;
       gap: 18px;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .mango-card {
+      width: 100%;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       background: #ffffff;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      display: block;
     }
 
     .mango-img-box {
       position: relative;
-      height: 190px;
+      width: 100%;
+      height: 210px;
       background: var(--surface-soft);
+      overflow: hidden;
     }
 
     .mango-img-box img {
@@ -429,18 +431,18 @@
 
     .offer-tag {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 12px;
+      left: 12px;
       background: var(--yellow);
       color: #172315;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
     .mango-body {
-      padding: 14px;
+      padding: 14px 16px 10px;
     }
 
     .mango-top {
@@ -452,7 +454,7 @@
     }
 
     .mango-name {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--ink);
     }
@@ -460,19 +462,19 @@
     .mango-price {
       font-weight: 800;
       color: var(--green);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       white-space: nowrap;
     }
 
     .mango-desc {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     .mango-actions {
-      padding: 0 14px 14px;
+      padding: 4px 16px 16px;
       display: flex;
-      gap: 8px;
+      gap: 10px;
     }
 
     .btn-add {
@@ -481,9 +483,9 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 9px 10px;
+      padding: 10px 12px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
@@ -496,9 +498,9 @@
       color: var(--green);
       border: 1px solid #b9dfc1;
       border-radius: 8px;
-      padding: 9px 10px;
+      padding: 10px 14px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -506,9 +508,11 @@
 
     /* About & Seller Panel */
     .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .panel-card {
@@ -643,7 +647,7 @@
   </style>
 </head>
 <body>
-  <div id="pageWatermark" class="page-watermark" aria-hidden="true"></div>
+  <div id="pageWatermark" aria-hidden="true"></div>
 
   <header>
     <div class="container">
@@ -739,21 +743,19 @@
       <h2 class="section-title">Our Mango Varieties <span class="urdu">(آم کی اقسام)</span></h2>
       <p class="section-sub">All 5 varieties from our farm — select one to add to your cart or order via WhatsApp.</p>
 
-      <div id="varietiesGrid" class="varieties-grid">
+      <div id="varietiesGrid" class="varieties-list">
         <!-- 1. Chaunsa -->
         <article class="mango-card" data-id="chaunsa" data-search="chaunsa چونسہ">
-          <div>
-            <div class="mango-img-box">
-              <img id="img-chaunsa" src="chaunsa.jpg" alt="Chaunsa" onerror="this.onerror=null; this.src='my-hero-photo.jpg';">
-              <span id="offer-chaunsa" class="offer-tag">Sweet &amp; Aromatic</span>
+          <div class="mango-img-box">
+            <img id="img-chaunsa" src="chaunsa.jpg" alt="Chaunsa">
+            <span id="offer-chaunsa" class="offer-tag">Sweet &amp; Aromatic</span>
+          </div>
+          <div class="mango-body">
+            <div class="mango-top">
+              <span class="mango-name">Chaunsa <span class="urdu" style="font-weight:600; color:var(--muted);">(چونسہ)</span></span>
+              <span id="price-chaunsa" class="mango-price">PKR 2,800</span>
             </div>
-            <div class="mango-body">
-              <div class="mango-top">
-                <span class="mango-name">Chaunsa <span class="urdu" style="font-weight:600; color:var(--muted);">(چونسہ)</span></span>
-                <span id="price-chaunsa" class="mango-price">PKR 2,800</span>
-              </div>
-              <p class="mango-desc">Sweet, fiberless, and rich in fragrance.</p>
-            </div>
+            <p class="mango-desc">Sweet, fiberless, and rich in fragrance.</p>
           </div>
           <div class="mango-actions">
             <button type="button" class="btn-add" onclick="addToCart('chaunsa')">Add to Cart</button>
@@ -763,18 +765,16 @@
 
         <!-- 2. Anwar Ratol -->
         <article class="mango-card" data-id="anwar-ratol" data-search="anwar ratol انور رٹول">
-          <div>
-            <div class="mango-img-box">
-              <img id="img-anwar-ratol" src="anwar%20ratol.jpg" alt="Anwar Ratol">
-              <span id="offer-anwar-ratol" class="offer-tag">Top Flavor</span>
+          <div class="mango-img-box">
+            <img id="img-anwar-ratol" src="anwar%20ratol.jpg" alt="Anwar Ratol">
+            <span id="offer-anwar-ratol" class="offer-tag">Top Flavor</span>
+          </div>
+          <div class="mango-body">
+            <div class="mango-top">
+              <span class="mango-name">Anwar Ratol <span class="urdu" style="font-weight:600; color:var(--muted);">(انور رٹول)</span></span>
+              <span id="price-anwar-ratol" class="mango-price">PKR 3,000</span>
             </div>
-            <div class="mango-body">
-              <div class="mango-top">
-                <span class="mango-name">Anwar Ratol <span class="urdu" style="font-weight:600; color:var(--muted);">(انور رٹول)</span></span>
-                <span id="price-anwar-ratol" class="mango-price">PKR 3,000</span>
-              </div>
-              <p class="mango-desc">Small size with intense sweetness and aroma.</p>
-            </div>
+            <p class="mango-desc">Small size with intense sweetness and aroma.</p>
           </div>
           <div class="mango-actions">
             <button type="button" class="btn-add" onclick="addToCart('anwar-ratol')">Add to Cart</button>
@@ -784,5 +784,8 @@
 
         <!-- 3. Sindhri -->
         <article class="mango-card" data-id="sindhri" data-search="sindhri سندھڑی">
-          <div>
-            <div class="mango-img-box">
+          <div class="mango-img-box">
+            <img id="img-sindhri" src="sindhri.jpg" alt="Sindhri">
+            <span id="offer-sindhri" class="offer-tag">Fresh Harvest</span>
+          </div>
+          <div class="man
